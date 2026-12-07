@@ -2,12 +2,15 @@ import java.util.*;
 
 class Solution {
     public int[] solution(String today, String[] terms, String[] privacies) {
-        Map<String, Integer> map = new HashMap<>();
         List<Integer> answer = new ArrayList<>();
+        Map<String, Integer> map = new HashMap<>();
 
         for (String term : terms) {
             String[] parts = term.split(" ");
-            map.put(parts[0], Integer.parseInt(parts[1]));
+            String name = parts[0];
+            int period = Integer.parseInt(parts[1]);
+
+            map.put(name, period);
         }
 
         int todayDays = toDays(today);
@@ -15,8 +18,11 @@ class Solution {
         for (int i = 0; i < privacies.length; i++) {
             String[] parts = privacies[i].split(" ");
 
-            int collectedDays = toDays(parts[0]);
-            int validDays = map.get(parts[1]) * 28;
+            String date = parts[0];
+            String name = parts[1];
+
+            int collectedDays = toDays(date);
+            int validDays = map.get(name) * 28;
 
             if (collectedDays + validDays <= todayDays) {
                 answer.add(i + 1);
