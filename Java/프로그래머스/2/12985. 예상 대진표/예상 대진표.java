@@ -7,7 +7,6 @@ class Solution {
             b = (b + 1) / 2;
             answer++;
         }
-
         return answer;
     }
 }
